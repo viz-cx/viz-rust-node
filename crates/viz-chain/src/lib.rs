@@ -2,6 +2,7 @@
 //! No I/O, no floats, no clock, no randomness.
 
 pub mod json;
+pub mod objects;
 pub mod table;
 
 pub use table::{One, Row, Table};

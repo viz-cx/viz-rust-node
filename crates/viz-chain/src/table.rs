@@ -10,6 +10,17 @@ pub trait Row {
     fn id(&self) -> i64;
 }
 
+macro_rules! row {
+    ($($object:ident),* $(,)?) => {
+        $(impl crate::table::Row for $object {
+            fn id(&self) -> i64 {
+                self.id
+            }
+        })*
+    };
+}
+pub(crate) use row;
+
 /// All objects of one type. JSON is the list of rows, ids strictly ascending.
 #[derive(Debug)]
 pub struct Table<T> {
