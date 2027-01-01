@@ -4,7 +4,7 @@ use super::MAX_VALIDATORS;
 use crate::json::{ByteArray, HexBytes, NameArray};
 use crate::table::row;
 use serde::{Deserialize, Serialize};
-use viz_protocol::{BlockId, ShareType, TimePointSec, TransactionId, json_int};
+use viz_protocol::{AccountName, Asset, BlockId, ShareType, TimePointSec, TransactionId, json_int};
 
 /// C++ `block_summary_object`.
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -52,6 +52,27 @@ pub struct WithdrawVestingRoute {
     pub auto_vest: bool,
 }
 
+// unverified: no mainnet snapshot has this object. Field order and types are read from C++
+// (chain_objects.hpp); a C++-made sample has not been compared. Check against a testnet snapshot when one exists.
+/// C++ `escrow_object`.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Escrow {
+    #[serde(with = "json_int")]
+    pub id: i64,
+    pub escrow_id: u32,
+    pub from: AccountName,
+    pub to: AccountName,
+    pub agent: AccountName,
+    pub ratification_deadline: TimePointSec,
+    pub escrow_expiration: TimePointSec,
+    pub token_balance: Asset,
+    pub pending_fee: Asset,
+    pub to_approved: bool,
+    pub agent_approved: bool,
+    pub disputed: bool,
+}
+
 /// C++ `award_shares_expire_object`.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -62,4 +83,4 @@ pub struct AwardSharesExpire {
     pub rshares: ShareType,
 }
 
-row!(BlockSummary, ValidatorConfirmation, TransactionRecord, WithdrawVestingRoute, AwardSharesExpire);
+row!(BlockSummary, ValidatorConfirmation, TransactionRecord, WithdrawVestingRoute, Escrow, AwardSharesExpire);

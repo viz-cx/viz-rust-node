@@ -107,6 +107,19 @@ pub struct VestingDelegationExpiration {
     pub expiration: TimePointSec,
 }
 
+// unverified: no mainnet snapshot has this object. Field order and types are read from C++
+// (account_object.hpp); a C++-made sample has not been compared. Check against a testnet snapshot when one exists.
+/// C++ `fix_vesting_delegation_object`.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct FixVestingDelegation {
+    #[serde(with = "json_int")]
+    pub id: i64,
+    pub delegator: AccountName,
+    pub delegatee: AccountName,
+    pub vesting_shares: Asset,
+}
+
 /// C++ `account_metadata_object`.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -129,6 +142,20 @@ pub struct MasterAuthorityHistory {
     pub last_valid_time: TimePointSec,
 }
 
+// unverified: no mainnet snapshot has this object. Field order and types are read from C++
+// (account_object.hpp); a C++-made sample has not been compared. Check against a testnet snapshot when one exists.
+/// C++ `account_recovery_request_object`.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct AccountRecoveryRequest {
+    #[serde(with = "json_int")]
+    pub id: i64,
+    pub account_to_recover: AccountName,
+    #[serde(deserialize_with = "exact")]
+    pub new_master_authority: Authority,
+    pub expires: TimePointSec,
+}
+
 /// C++ `change_recovery_account_request_object`.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -145,7 +172,9 @@ row!(
     AccountAuthority,
     VestingDelegation,
     VestingDelegationExpiration,
+    FixVestingDelegation,
     AccountMetadata,
     MasterAuthorityHistory,
+    AccountRecoveryRequest,
     ChangeRecoveryAccountRequest
 );
