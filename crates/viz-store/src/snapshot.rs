@@ -10,7 +10,7 @@ use std::fs::File;
 use std::io::{self, Read, Write};
 use std::path::Path;
 use viz_chain::State;
-use viz_protocol::{BlockId, CHAIN_ID, ChainId, Sha256, TimePointSec};
+use viz_protocol::{BlockId, CHAIN_ID, ChainId, Sha256, SignedBlock, TimePointSec};
 
 /// How much JSON a file may hold. Mainnet has 37 MB.
 pub const MAX_JSON_BYTES: u64 = 512 << 20;
@@ -152,7 +152,9 @@ fn check(header: &Header, state: &State) -> Result<(), SnapshotError> {
 
 /// The compressed file. Its header is taken from `state`.
 pub fn encode(state: &State, creation_time: TimePointSec) -> Result<Vec<u8>, SnapshotError> {
-    if state.fork_db_head_block.is_none() {
+    // Protocol types write text that is not UTF-8 as U+FFFD, which would be another block.
+    let head = state.fork_db_head_block.as_ref().ok_or(SnapshotError::HeadBlock)?;
+    if serde_json::from_slice::<SignedBlock>(&serde_json::to_vec(head)?)? != *head {
         return Err(SnapshotError::HeadBlock);
     }
     let dgp = &state.dynamic_global_property.0;

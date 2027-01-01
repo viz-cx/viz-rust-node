@@ -9,7 +9,7 @@ use std::collections::BTreeMap;
 use std::io::Read;
 use std::path::Path;
 use std::sync::LazyLock;
-use viz_protocol::{CHAIN_ID, Sha256};
+use viz_protocol::{CHAIN_ID, Sha256, WireString};
 use viz_store::snapshot::{SnapshotError, decode, encode, read_file, write_file};
 
 const FIXTURE: &str =
@@ -199,7 +199,10 @@ fn write_file_leaves_no_part_file() {
     assert!(serde_json::to_string(&again).unwrap() == serde_json::to_string(&state).unwrap());
 
     assert!(matches!(read_file(Path::new("/nonexistent"), &CHAIN_ID), Err(SnapshotError::Io(_))));
-    // No node would load it, so it is not written.
+    // No node would load these, so they are not written: JSON cannot hold a head block with text that
+    // is not UTF-8, and a state needs one.
+    state.fork_db_head_block.as_mut().unwrap().validator = WireString(vec![b'a', 0xff]);
+    assert!(matches!(encode(&state, header.snapshot_creation_time), Err(SnapshotError::HeadBlock)));
     state.fork_db_head_block = None;
     assert!(matches!(encode(&state, header.snapshot_creation_time), Err(SnapshotError::HeadBlock)));
 }
