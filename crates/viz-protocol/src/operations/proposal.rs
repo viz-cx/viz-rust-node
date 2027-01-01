@@ -46,3 +46,54 @@ pub struct ProposalDelete {
 pub struct OperationWrapper {
     pub op: Operation,
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::types::{AccountName, TimePointSec};
+
+    fn wrap(inner: Operation) -> Operation {
+        Operation::ProposalCreate(ProposalCreate {
+            author: AccountName::new("alice").unwrap(),
+            title: Default::default(),
+            memo: Default::default(),
+            expiration_time: TimePointSec(0),
+            proposed_operations: vec![OperationWrapper { op: inner }],
+            review_period_time: None,
+            extensions: Default::default(),
+        })
+    }
+
+    #[test]
+    fn deeply_nested_proposals_error_not_overflow() {
+        // A ~200-deep stack of proposal_create is only a few hundred bytes but would recurse the
+        // decoder past a 2 MB stack (the Rust/tokio default) and abort the process. The depth
+        // guard must fire first and return Err. Build the bytes on a large stack (encoding our own
+        // trusted value also recurses), then decode on a 2 MB thread so the test reflects a
+        // validator's real stack against untrusted input.
+        let bytes = std::thread::Builder::new()
+            .stack_size(64 * 1024 * 1024)
+            .spawn(|| {
+                let mut op = wrap(Operation::ProposalDelete(ProposalDelete {
+                    author: AccountName::new("alice").unwrap(),
+                    title: Default::default(),
+                    requester: AccountName::new("alice").unwrap(),
+                    extensions: Default::default(),
+                }));
+                for _ in 0..200 {
+                    op = wrap(op);
+                }
+                crate::raw::to_bytes(&op)
+            })
+            .unwrap()
+            .join()
+            .unwrap();
+        let decoded = std::thread::Builder::new()
+            .stack_size(2 * 1024 * 1024)
+            .spawn(move || crate::raw::from_bytes::<Operation>(&bytes).is_err())
+            .unwrap()
+            .join()
+            .unwrap();
+        assert!(decoded, "deeply nested proposals must return Err, not overflow");
+    }
+}

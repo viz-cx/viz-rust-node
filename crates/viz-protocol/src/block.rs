@@ -97,7 +97,7 @@ impl BlockHeader {
     }
 
     pub fn block_num(&self) -> u32 {
-        block_num_from_id(&self.previous) + 1
+        block_num_from_id(&self.previous).wrapping_add(1)
     }
 }
 
@@ -253,6 +253,15 @@ mod tests {
     fn block_num_from_id() {
         let id: BlockId = "055db67da85716f1283b45f678b309bb6dd4e40d".parse().unwrap();
         assert_eq!(super::block_num_from_id(&id), 90027645);
+    }
+
+    #[test]
+    fn block_num_wraps_like_cpp_uint32() {
+        // A crafted header whose `previous` starts 0xffffffff: C++ computes num+1 in uint32
+        // and wraps to 0. Rust must wrap too, not panic on debug overflow.
+        let mut h = empty_header();
+        h.base.previous = "ffffffff00000000000000000000000000000000".parse().unwrap();
+        assert_eq!(h.base.block_num(), 0);
     }
 
     #[test]

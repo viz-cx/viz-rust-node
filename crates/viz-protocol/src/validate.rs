@@ -341,7 +341,7 @@ impl Operation {
             O::TransferToVesting(o) => {
                 name_ok(&o.from)?;
                 asset_is(&o.amount, TOKEN_SYMBOL, "amount symbol")?;
-                if !o.to.is_empty() {
+                if o.to != crate::types::AccountName::default() {
                     name_ok(&o.to)?;
                 }
                 check(o.amount.amount.0 > 0, "nonzero")
@@ -701,7 +701,7 @@ impl Operation {
                     check(o.dispute_resolver != o.oracle, "resolver!=oracle")?;
                     check(o.dispute_resolver != o.creator, "resolver!=creator")?;
                 } else {
-                    check(o.dispute_resolver.is_empty(), "resolver empty")?;
+                    check(o.dispute_resolver == crate::types::AccountName::default(), "resolver empty")?;
                 }
                 Ok(())
             }
@@ -1353,6 +1353,20 @@ mod tests {
         ] {
             assert_eq!(is_valid_account_name(name.as_bytes()), ok, "{name}");
         }
+    }
+
+    #[test]
+    fn transfer_to_vesting_to_nonzero_after_nul_is_rejected() {
+        // C++ compares the whole account_name_type to default (`to != account_name_type()`),
+        // not the text up to the first NUL. `to` = "\0x" has non-zero storage, so C++ runs
+        // validate_account_name("") and rejects. Rust must match, not accept via is_empty().
+        let to: crate::types::AccountName = crate::raw::from_bytes(&[2, 0, b'x']).unwrap();
+        let op = Operation::TransferToVesting(crate::operations::chain::TransferToVesting {
+            from: crate::types::AccountName::new("alice").unwrap(),
+            to,
+            amount: crate::asset::Asset::viz(1000),
+        });
+        assert!(op.validate().is_err());
     }
 
     #[test]

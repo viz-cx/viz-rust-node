@@ -179,8 +179,10 @@ impl PartialOrd for NameByText {
 }
 
 impl PartialEq for NameByText {
+    // C++ fixed_string operator== compares the whole storage, not the text up to a NUL (which is
+    // what `cmp`/string_less uses for ordering). Authority equality depends on this.
     fn eq(&self, other: &Self) -> bool {
-        self.cmp(other).is_eq()
+        self.0 == other.0
     }
 }
 
@@ -576,6 +578,16 @@ mod tests {
 
     fn name(s: &str) -> AccountName {
         AccountName::new(s).unwrap()
+    }
+
+    #[test]
+    fn name_by_text_equality_compares_all_bytes() {
+        // C++ fixed_string operator== compares the whole storage (`a.data == b.data`), so two
+        // names that share the text before a NUL but differ after it are NOT equal. This drives
+        // authority equality (recover_account); text-only comparison diverges from consensus.
+        let x: AccountName = from_bytes(&[5, b'b', b'o', b'b', 0, b'x']).unwrap();
+        let y: AccountName = from_bytes(&[5, b'b', b'o', b'b', 0, b'y']).unwrap();
+        assert_ne!(NameByText(x), NameByText(y));
     }
 
     #[test]

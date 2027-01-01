@@ -9,9 +9,13 @@ use serde::ser::{self, Serialize};
 use std::fmt::Display;
 
 /// How many containers may be open at once while decoding. C++ has no working limit here (its
-/// counter restarts at every struct), so this must stay well above anything a real block holds:
-/// one proposal inside another costs 4 levels.
-const MAX_DEPTH: u32 = 256;
+/// counter restarts at every struct) and aborts on a ~40-deep proposal stack (stack overflow);
+/// the 107-arm operation decoder has a large per-level frame, so the guard must fire well below
+/// that on a 2 MB stack. 64 is ~16 nested proposals (one proposal inside another costs 4 levels)
+/// — far beyond anything a real block holds, and decoding to depth 64 stays under ~1 MB.
+/// shortcut: rejects adversarial proposals deeper than 16 that C++ would try to accept (and
+/// crash on); revisit in stage 4 (P2P) if a legitimate block ever nests deeper.
+const MAX_DEPTH: u32 = 64;
 
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum Error {
