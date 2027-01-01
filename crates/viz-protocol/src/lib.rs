@@ -10,6 +10,7 @@ pub mod operations;
 pub mod raw;
 pub mod transaction;
 pub mod types;
+pub mod validate;
 pub mod variant;
 
 pub use asset::{Asset, SHARES_SYMBOL, TOKEN_SYMBOL};
@@ -23,3 +24,4 @@ pub use keys::{KeyError, PrivateKey, PublicKey, Signature};
 pub use operations::Operation;
 pub use transaction::{SignedTransaction, Transaction, TxError};
 pub use types::*;
+pub use validate::{RequiredAuthorities, ValidateError, is_valid_account_name, json_is_valid};

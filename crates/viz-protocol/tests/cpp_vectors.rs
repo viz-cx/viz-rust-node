@@ -2,11 +2,14 @@
 //! viz-cpp-node protocol library) and asserts the Rust codec matches C++ byte for byte.
 
 use serde_json::Value;
+use std::collections::BTreeSet;
 use std::path::PathBuf;
 use viz_protocol::operations::Operation;
 use viz_protocol::raw::{from_bytes, to_bytes};
+use viz_protocol::validate::RequiredAuthorities;
 use viz_protocol::{
-    Authority, CHAIN_ID, HeaderExtension, SignedBlock, SignedBlockHeader, SignedTransaction, Transaction,
+    AccountName, Authority, CHAIN_ID, HeaderExtension, SignedBlock, SignedBlockHeader, SignedTransaction,
+    Transaction,
 };
 
 fn fixtures() -> PathBuf {
@@ -185,6 +188,57 @@ fn transactions_blocks_extensions_match_cpp() {
                 roundtrip::<HeaderExtension>(&v, &mut fails);
             }
             _ => {}
+        }
+    }
+    assert!(fails.is_empty(), "{} failures:\n{}", fails.len(), fails.join("\n"));
+}
+
+#[test]
+fn validation_and_authorities_match_cpp() {
+    let mut fails: Vec<String> = Vec::new();
+    let str_set = |v: &Value| -> BTreeSet<String> {
+        v.as_array().unwrap().iter().map(|x| x.as_str().unwrap().to_string()).collect()
+    };
+    let name_set =
+        |s: &BTreeSet<AccountName>| -> BTreeSet<String> { s.iter().map(|n| n.to_string()).collect() };
+
+    for v in read_lines() {
+        if v["kind"].as_str() != Some("operation") {
+            continue;
+        }
+        let name = v["name"].as_str().unwrap();
+        let op: Operation = match from_bytes(&hex::decode(v["hex"].as_str().unwrap()).unwrap()) {
+            Ok(o) => o,
+            Err(e) => {
+                fails.push(format!("{name}: decode {e}"));
+                continue;
+            }
+        };
+        let want_valid = v["valid"].as_bool().unwrap();
+        let got = op.validate();
+        if got.is_ok() != want_valid {
+            fails.push(format!("{name}: validate={} want {want_valid} ({:?})", got.is_ok(), got.err()));
+            continue;
+        }
+        if want_valid {
+            let mut ra = RequiredAuthorities::default();
+            op.required_authorities(&mut ra);
+            if name_set(&ra.active) != str_set(&v["active"]) {
+                fails.push(format!("{name}: active {:?} != {}", name_set(&ra.active), v["active"]));
+            }
+            if name_set(&ra.master) != str_set(&v["master"]) {
+                fails.push(format!("{name}: master mismatch"));
+            }
+            if name_set(&ra.regular) != str_set(&v["regular"]) {
+                fails.push(format!("{name}: regular mismatch"));
+            }
+            if serde_json::to_value(&ra.other).unwrap() != v["other"] {
+                fails.push(format!(
+                    "{name}: other {} != {}",
+                    serde_json::to_value(&ra.other).unwrap(),
+                    v["other"]
+                ));
+            }
         }
     }
     assert!(fails.is_empty(), "{} failures:\n{}", fails.len(), fails.join("\n"));
