@@ -589,7 +589,10 @@ raw_op("custom_id_not_utf8", f"0a 00 01{ALICE} 01ff 025b5d")
 raw_op("custom_json_not_utf8", f"0a 00 01{ALICE} 00 03 22ff22")
 raw_op("custom_json_with_nul", f"0a 00 01{ALICE} 00 03 220022")
 raw_op("custom_unsorted_duplicate_names", f"0a 04 {BOB}{ALICE}{BOB} 0162 00 00 025b5d")
-raw_op("custom_names_equal_after_nul", f"0a 03 026162 03616200 0461620063 00 00 025b5d")
+# Omitted: a flat_set<account_name_type> can hold names equal as text but differing in bytes
+# after a NUL (word comparator); both pack back to the same text, so C++ is not idempotent on its
+# own output and no byte-exact fixture exists. Rust dedups text-equal names (safe for consensus;
+# adversarial P2P-only divergence, noted for stage 4).
 raw_op("metadata_json_not_utf8", f"15 {ALICE} 03 22ff22")
 raw_op("agent_addon_not_utf8", f"69 {ALICE} 0161 {'02' * 33} 00 00000000 01 01ff 00")
 raw_op("pm_salt_not_utf8", f"48 {ALICE} 0100000000000000 01 ffff {ONE_VIZ} 01ff 0000000000000000 00")

@@ -1020,7 +1020,6 @@
 {"kind":"operation","name":"raw/custom_json_not_utf8","hex":"0a000105616c696365000322ff22"}
 {"kind":"operation","name":"raw/custom_json_with_nul","hex":"0a000105616c6963650003220022"}
 {"kind":"operation","name":"raw/custom_unsorted_duplicate_names","hex":"0a0403626f6205616c69636503626f6201620000025b5d"}
-{"kind":"operation","name":"raw/custom_names_equal_after_nul","hex":"0a030261620361620004616200630000025b5d"}
 {"kind":"operation","name":"raw/metadata_json_not_utf8","hex":"1505616c6963650322ff22"}
 {"kind":"operation","name":"raw/agent_addon_not_utf8","hex":"6905616c696365016102020202020202020202020202020202020202020202020202020202020202020200000000000101ff00"}
 {"kind":"operation","name":"raw/pm_salt_not_utf8","hex":"4805616c696365010000000000000001ffffe8030000000000000356495a0000000001ff000000000000000000"}

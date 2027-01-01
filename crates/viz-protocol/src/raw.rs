@@ -287,6 +287,11 @@ impl ser::SerializeStruct for &mut Serializer {
     fn serialize_field<T: Serialize + ?Sized>(&mut self, _: &'static str, value: &T) -> Result<(), Error> {
         value.serialize(&mut **self)
     }
+    /// Only options are ever skipped, when empty, to keep them out of JSON. Binary needs the flag.
+    fn skip_field(&mut self, _: &'static str) -> Result<(), Error> {
+        self.0.push(0);
+        Ok(())
+    }
     fn end(self) -> Result<(), Error> {
         Ok(())
     }
