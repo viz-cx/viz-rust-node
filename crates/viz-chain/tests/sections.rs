@@ -57,8 +57,98 @@ fn transaction() {
 }
 
 #[test]
+fn vesting_delegation() {
+    roundtrip::<Table<VestingDelegation>>("vesting_delegation");
+}
+
+#[test]
+fn vesting_delegation_expiration() {
+    roundtrip::<Table<VestingDelegationExpiration>>("vesting_delegation_expiration");
+}
+
+#[test]
+fn withdraw_vesting_route() {
+    roundtrip::<Table<WithdrawVestingRoute>>("withdraw_vesting_route");
+}
+
+#[test]
+fn committee_request() {
+    roundtrip::<Table<CommitteeRequest>>("committee_request");
+}
+
+#[test]
+fn committee_vote() {
+    roundtrip::<Table<CommitteeVote>>("committee_vote");
+}
+
+#[test]
+fn invite() {
+    roundtrip::<Table<Invite>>("invite");
+}
+
+#[test]
+fn award_shares_expire() {
+    roundtrip::<Table<AwardSharesExpire>>("award_shares_expire");
+}
+
+#[test]
+fn paid_subscription() {
+    roundtrip::<Table<PaidSubscription>>("paid_subscription");
+}
+
+#[test]
+fn paid_subscribe() {
+    roundtrip::<Table<PaidSubscribe>>("paid_subscribe");
+}
+
+#[test]
+fn validator_penalty_expire() {
+    roundtrip::<Table<ValidatorPenaltyExpire>>("validator_penalty_expire");
+}
+
+#[test]
 fn account_metadata() {
     roundtrip::<Table<AccountMetadata>>("account_metadata");
+}
+
+#[test]
+fn master_authority_history() {
+    roundtrip::<Table<MasterAuthorityHistory>>("master_authority_history");
+}
+
+#[test]
+fn change_recovery_account_request() {
+    roundtrip::<Table<ChangeRecoveryAccountRequest>>("change_recovery_account_request");
+}
+
+#[test]
+fn pm_oracle() {
+    roundtrip::<Table<PmOracle>>("pm_oracle");
+}
+
+#[test]
+fn agent_permission() {
+    roundtrip::<Table<AgentPermission>>("agent_permission");
+}
+
+#[test]
+fn key_history() {
+    roundtrip::<Table<KeyHistory>>("key_history");
+}
+
+#[test]
+fn pm_lazy_pool() {
+    roundtrip::<Table<PmLazyPool>>("pm_lazy_pool");
+}
+
+#[test]
+fn pm_lazy_deposit() {
+    roundtrip::<Table<PmLazyDeposit>>("pm_lazy_deposit");
+}
+
+#[test]
+fn pm_creator_ban() {
+    roundtrip::<Table<PmCreatorBan>>("pm_creator_ban");
 }
 
 #[test]

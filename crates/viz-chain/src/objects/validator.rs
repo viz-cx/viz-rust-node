@@ -80,4 +80,15 @@ pub struct ValidatorVote {
     pub vote_created_block: u32,
 }
 
-row!(ValidatorSchedule, Validator, ValidatorVote);
+/// C++ `validator_penalty_expire_object`.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ValidatorPenaltyExpire {
+    #[serde(with = "json_int")]
+    pub id: i64,
+    pub validator: AccountName,
+    pub penalty_percent: i16,
+    pub expires: TimePointSec,
+}
+
+row!(ValidatorSchedule, Validator, ValidatorVote, ValidatorPenaltyExpire);

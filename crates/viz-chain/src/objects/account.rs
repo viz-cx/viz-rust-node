@@ -84,6 +84,29 @@ pub struct AccountAuthority {
     pub last_master_update: TimePointSec,
 }
 
+/// C++ `vesting_delegation_object`.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct VestingDelegation {
+    #[serde(with = "json_int")]
+    pub id: i64,
+    pub delegator: AccountName,
+    pub delegatee: AccountName,
+    pub vesting_shares: Asset,
+    pub min_delegation_time: TimePointSec,
+}
+
+/// C++ `vesting_delegation_expiration_object`.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct VestingDelegationExpiration {
+    #[serde(with = "json_int")]
+    pub id: i64,
+    pub delegator: AccountName,
+    pub vesting_shares: Asset,
+    pub expiration: TimePointSec,
+}
+
 /// C++ `account_metadata_object`.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -94,4 +117,35 @@ pub struct AccountMetadata {
     pub json_metadata: StateString,
 }
 
-row!(Account, AccountAuthority, AccountMetadata);
+/// C++ `master_authority_history_object`.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct MasterAuthorityHistory {
+    #[serde(with = "json_int")]
+    pub id: i64,
+    pub account: AccountName,
+    #[serde(deserialize_with = "exact")]
+    pub previous_master_authority: Authority,
+    pub last_valid_time: TimePointSec,
+}
+
+/// C++ `change_recovery_account_request_object`.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ChangeRecoveryAccountRequest {
+    #[serde(with = "json_int")]
+    pub id: i64,
+    pub account_to_recover: AccountName,
+    pub recovery_account: AccountName,
+    pub effective_on: TimePointSec,
+}
+
+row!(
+    Account,
+    AccountAuthority,
+    VestingDelegation,
+    VestingDelegationExpiration,
+    AccountMetadata,
+    MasterAuthorityHistory,
+    ChangeRecoveryAccountRequest
+);
