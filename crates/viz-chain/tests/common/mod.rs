@@ -49,3 +49,29 @@ pub fn roundtrip<T: Serialize + DeserializeOwned>(section: &str) {
     let value: T = serde_json::from_str(text).unwrap();
     assert_same(&serde_json::to_string(&value).unwrap(), text);
 }
+
+/// The exact text of the fixture's `state` object.
+pub fn state_text() -> &'static str {
+    #[derive(Deserialize)]
+    struct Raw<'a> {
+        #[serde(borrow)]
+        state: &'a RawValue,
+    }
+    serde_json::from_str::<Raw>(file_text()).unwrap().state.get()
+}
+
+/// The state without the rows of its largest sections, for tests that do not need them.
+pub fn small_state_text() -> String {
+    let mut text = state_text().to_string();
+    for section in
+        ["account", "account_authority", "account_metadata", "block_summary", "award_shares_expire"]
+    {
+        text = text.replacen(
+            &format!(r#""{section}":{}"#, sections()[section].get()),
+            &format!(r#""{section}":[]"#),
+            1,
+        );
+    }
+    assert!(text.len() < state_text().len() / 10);
+    text
+}
