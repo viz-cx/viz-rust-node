@@ -16,7 +16,7 @@ use std::str::FromStr;
 pub enum TypeError {
     #[error("account name is longer than 32 bytes")]
     NameTooLong,
-    #[error("not a YYYY-MM-DDTHH:MM:SS time between 1970 and 2106")]
+    #[error("not a YYYY-MM-DDTHH:MM:SS time between 1901 and 2106")]
     BadTime,
     #[error("not a hash in hex")]
     BadHash,
@@ -192,41 +192,51 @@ impl Eq for NameByText {}
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct TimePointSec(pub u32);
 
+/// C++ prints the seconds through `int32`, so those from 2^31 on come out as 1901 to 1969.
 impl fmt::Display for TimePointSec {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        // Civil date from a day count, with years that start in March.
-        let (days, seconds) = (self.0 / 86_400 + 719_468, self.0 % 86_400);
-        let (era, day_of_era) = (days / 146_097, days % 146_097);
-        let year_of_era = (day_of_era - day_of_era / 1460 + day_of_era / 36_524 - day_of_era / 146_096) / 365;
-        let day_of_year = day_of_era - (365 * year_of_era + year_of_era / 4 - year_of_era / 100);
-        let shifted_month = (5 * day_of_year + 2) / 153;
-        let day = day_of_year - (153 * shifted_month + 2) / 5 + 1;
-        let month = if shifted_month < 10 { shifted_month + 3 } else { shifted_month - 9 };
-        let year = year_of_era + era * 400 + u32::from(month <= 2);
-        let (hour, minute, second) = (seconds / 3600, seconds / 60 % 60, seconds % 60);
-        write!(f, "{year:04}-{month:02}-{day:02}T{hour:02}:{minute:02}:{second:02}")
+        f.write_str(&civil_time(i64::from(self.0 as i32)))
     }
 }
 
+/// `seconds` since 1970, for the years 0 to 9999.
+fn civil_time(seconds: i64) -> String {
+    // Civil date from a day count, with years that start in March.
+    let (days, seconds) = (seconds.div_euclid(86_400) + 719_468, seconds.rem_euclid(86_400));
+    let (era, day_of_era) = (days / 146_097, days % 146_097);
+    let year_of_era = (day_of_era - day_of_era / 1460 + day_of_era / 36_524 - day_of_era / 146_096) / 365;
+    let day_of_year = day_of_era - (365 * year_of_era + year_of_era / 4 - year_of_era / 100);
+    let shifted_month = (5 * day_of_year + 2) / 153;
+    let day = day_of_year - (153 * shifted_month + 2) / 5 + 1;
+    let month = if shifted_month < 10 { shifted_month + 3 } else { shifted_month - 9 };
+    let year = year_of_era + era * 400 + i64::from(month <= 2);
+    let (hour, minute, second) = (seconds / 3600, seconds / 60 % 60, seconds % 60);
+    format!("{year:04}-{month:02}-{day:02}T{hour:02}:{minute:02}:{second:02}")
+}
+
+/// Takes the signed and the unsigned spelling of the seconds from 2^31 on, as C++ does.
 impl FromStr for TimePointSec {
     type Err = TypeError;
     fn from_str(text: &str) -> Result<Self, TypeError> {
-        let number = |from: usize, to: usize| -> Result<u64, TypeError> {
+        let number = |from: usize, to: usize| -> Result<i64, TypeError> {
             text.get(from..to).and_then(|part| part.parse().ok()).ok_or(TypeError::BadTime)
         };
         let (year, month, day) = (number(0, 4)?, number(5, 7)?, number(8, 10)?);
         let (hour, minute, second) = (number(11, 13)?, number(14, 16)?, number(17, 19)?);
         // The same March-based calendar, backwards.
-        let (year, month) = if month > 2 { (year, month - 3) } else { (year.wrapping_sub(1), month + 9) };
-        if !(1969..=2106).contains(&year) {
+        let (year, month) = if month > 2 { (year, month - 3) } else { (year - 1, month + 9) };
+        if !(1901..=2106).contains(&year) {
             return Err(TypeError::BadTime);
         }
-        let days = 365 * year + year / 4 - year / 100 + year / 400 + (153 * month + 2) / 5 + day;
-        let days = days.checked_sub(719_469).ok_or(TypeError::BadTime)?;
+        let days = 365 * year + year / 4 - year / 100 + year / 400 + (153 * month + 2) / 5 + day - 719_469;
         let seconds = days * 86_400 + hour * 3600 + minute * 60 + second;
-        let time = TimePointSec(u32::try_from(seconds).map_err(|_| TypeError::BadTime)?);
+        let in_range = (i64::from(i32::MIN)..=i64::from(u32::MAX)).contains(&seconds);
         // Printing it back catches wrong separators and out-of-range parts.
-        if time.to_string() == text { Ok(time) } else { Err(TypeError::BadTime) }
+        if in_range && civil_time(seconds) == text {
+            Ok(TimePointSec(seconds as u32))
+        } else {
+            Err(TypeError::BadTime)
+        }
     }
 }
 
@@ -405,7 +415,7 @@ pub const CHAIN_ID: ChainId = Sha256([
 
 /// For `#[serde(with)]` on 64-bit integers: JSON writes those above `0xffffffff` as strings and
 /// reads both forms.
-pub(crate) mod json_int {
+pub mod json_int {
     use super::*;
 
     pub fn serialize<T, S>(value: &T, serializer: S) -> Result<S::Ok, S::Error>
@@ -606,16 +616,26 @@ mod tests {
             let time = TimePointSec(seconds);
             assert_eq!(serde_json::from_str::<TimePointSec>(&json(&time)).unwrap(), time);
         }
-        for bad in [
-            "2027-01-01",
-            "2027-02-30T00:00:00",
-            "2027-01-01T24:00:00",
-            "1969-12-31T23:59:59",
-            "",
-            "é027-01-01T00:00:00",
-        ] {
+        for bad in ["2027-01-01", "2027-02-30T00:00:00", "2027-01-01T24:00:00", "", "é027-01-01T00:00:00"] {
             assert!(bad.parse::<TimePointSec>().is_err(), "{bad}");
         }
+    }
+
+    #[test]
+    fn time_prints_through_int32_like_cpp() {
+        for (seconds, text) in [
+            (u32::MAX, "1969-12-31T23:59:59"),
+            (0x8000_0000, "1901-12-13T20:45:52"),
+            (0x7fff_ffff, "2038-01-19T03:14:07"),
+            (0, "1970-01-01T00:00:00"),
+        ] {
+            assert_eq!(TimePointSec(seconds).to_string(), text);
+            assert_eq!(text.parse::<TimePointSec>().unwrap(), TimePointSec(seconds));
+        }
+        // C++ reads the unsigned spelling too and wraps it to the same value.
+        assert_eq!("2106-02-07T06:28:15".parse::<TimePointSec>().unwrap(), TimePointSec(u32::MAX));
+        assert!("1901-12-13T20:45:51".parse::<TimePointSec>().is_err());
+        assert!("2106-02-07T06:28:16".parse::<TimePointSec>().is_err());
     }
 
     #[test]

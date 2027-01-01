@@ -243,3 +243,42 @@ fn validation_and_authorities_match_cpp() {
     }
     assert!(fails.is_empty(), "{} failures:\n{}", fails.len(), fails.join("\n"));
 }
+
+#[test]
+fn json_and_asset_text_match_cpp() {
+    let mut fails: Vec<String> = Vec::new();
+    let mut seen = (0, 0);
+    for v in read_lines() {
+        let name = v["name"].as_str().unwrap();
+        match v["kind"].as_str().unwrap() {
+            "json_text" => {
+                seen.0 += 1;
+                let bytes = hex::decode(v["hex"].as_str().unwrap()).unwrap();
+                if viz_protocol::json_is_valid(&bytes) != v["valid"].as_bool().unwrap() {
+                    fails.push(format!("json_text/{name}: want valid={}", v["valid"]));
+                }
+            }
+            "asset_text" => {
+                seen.1 += 1;
+                let parsed = v["text"].as_str().unwrap().parse::<viz_protocol::Asset>();
+                match (parsed, v.get("hex")) {
+                    (Ok(a), Some(hex)) => {
+                        if hex::encode(to_bytes(&a)) != hex.as_str().unwrap() || a.to_string() != v["printed"]
+                        {
+                            fails.push(format!("asset_text/{name}: {a} != {}", v["printed"]));
+                        }
+                    }
+                    (Err(_), None) => {}
+                    (got, want) => fails.push(format!(
+                        "asset_text/{name}: rust ok={} cpp ok={}",
+                        got.is_ok(),
+                        want.is_some()
+                    )),
+                }
+            }
+            _ => {}
+        }
+    }
+    assert_eq!(seen, (3843, 32));
+    assert!(fails.is_empty(), "{} failures:\n{}", fails.len(), fails.join("\n"));
+}
