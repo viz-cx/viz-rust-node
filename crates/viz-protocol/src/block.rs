@@ -139,6 +139,10 @@ impl SignedBlock {
         &self.base
     }
 
+    pub fn transactions(&self) -> &[SignedTransaction] {
+        &self.own.transactions
+    }
+
     /// Ripemd160 of the binary merkle tree of transaction digests; zero for an empty block.
     pub fn merkle_root(&self) -> Checksum {
         let txs = &self.own.transactions;

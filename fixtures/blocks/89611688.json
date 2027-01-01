@@ -1,0 +1,113 @@
+{
+  "num": 89611688,
+  "block_id": "05575da81efceff2376c8b4a93fcb06006ce8544",
+  "raw": "BVddpyVhiW/Tp8tI3NJf8vyFcJfAUDFrCGphY2t2b3Rl3/xnJRRa1ZzGS303hnJ0FqO7ADcBA6ddVwUFV12nJWGJb9Ony0jc0l/y/IVwl7/b7SMQAmlkHyGU7vJzaV7gJgZa/EOFIUw2MVU50BbhJPA+p3np0eBjFgPqdo3PsoRvjFLMNgG8AbUXlpGnqHoh3leVKa0VYKoEdXVpZCABQDNnur8R1lVrjELUsDCL9uOK1iBdaAlhmAIAgReCrGDq+psD7JFby+yZ5G7s7rkFYW4NbnlGLNs0I6P2ztuUBG1pY3UfebEMNEfKR9c/be39owmu2uixRQ7/feRR4FfJyRC0Ey8e5nnQ79HKiTPc4AqHhycQ442xpVhOleWVps3KCri4vAViYWJpbiA15yl+YlMz4HfeuRRjtWYjExJXfRlENW0YASwkkCwFRw/33hqejznQQ4iBl4euc8P6F6pZ+CyA7NJ/I9iRMVOjB20wc3NhOTkgOMZrH3tu6HidYSkkpr6iNUyX1+quZOf7dk3WtxSEoc1BE/G1P08KAfON18HHAL3AQOQ7V/Ywntw0dqreMGLBhQdtYXhpbXVzHxjQ800SaIXuvPkdoqsiPacsvy5iWqJ+l6gkMoLmDemSVAfT0LCyssWiQdq06TOi8kS9PBSgs7t4rG4CA4UQf60HbWljdWxldCAFJJhFmFP5qDpgCOOSOBPHNTYB0cSy6+W1uDHcszP+6HTpFtHGhfMmFRvNLcJlQQl+TAsqn88cv98vItgAMg63B3J1c2luaXUgT8Kt/afE0QMIav/olIZykwPITTzlWIrII3+E2fEnjWVsz+bG9nKKbmKSNKUx94yesju+4u1yPUzKfk6wX3SDAgdtYWQtbWF4IHrPApf2LxbhPqjDOWt2hIF0o/4V2PseghZNuR1w6wEScBshO7hJsI9SbZndkqzY7J8gfYqyVjDJKRB13oUSZUwHbGluZHNheSBO6bpdoucLUX44XdkOKbWwOeLKqIOJ6SwoflkOZbYAn2BFY22fntd8NWksmlZFvzqeGbQg191CZFyfLWKPQpSGDWh1Yi52aXoud29ybGQge+RN5M447MADj+7MA6UmtM5Gusw4jcM5lpiJgqZMFiohDib2dOoSne1tpe0jsjm8pISCwybV/9RXGmyWq9CEGQllbWVyZ2VuY3kfE+r+LjU1ZB3iBWckw8OrOAU15/miGCBoROBtCR7PLpFlKFKZ+Z39j9GuuEH6hSmeyEokGDIfYnOgpiwdiOUx7ghqYWNrdm90ZR88iCMAg43qOF4LU1D0oKOpxDI9uJK21UTEHFjJNIDrjgFuSblb3oNsP/mR4xdG1dyQYGxoqiv49W41zaVKh/BUDnZpei1zb2NpYWwtYm90IF4uLPMt88h5BWvboqv7GGt6vlokzyk6UJtIQUr1APg9b/+fBWzBKQWPmcJK+mccabvSTELUBTciFuEph1I4KqQOZGVuaXMtc2tyaXBuaWsgLHMJzC96c2dEn7XtKa7yr9dosH2/lq58E4goSzdNiu9uaaOTD38xnADsR4hu4sMGZJtTjENt8QOBcyC6kkmqzApyZXRyb3Njb3BlHwdq7ecpXbrJ2DUsNgitc9+VfyNgwMtFuI+6y8yBN5woI5Y6fscJRdaFN4lqH5Kzluow12vNoOrSqNzQGY0wtv8gVDjxvnaVsybDzIVud6sKs0JwE1sBmzSO+/pSLtqN7BY1sGamRJSIo8nJUnRd8J0AOwr0lp27XcHGNwa32WY+OgGaXXmHsOzZUDFrAS8GYWJsb3VkBmFibG91ZAUFAAAAAAAAAAAJYXRyIGF3YXJkAAABIHx/CCnMeYU0IvGMj6tEGIa2Hs0RuL++P7HqnQFhYtFGJHjRslzP1kVDDga6cPqHGbGDN/TiEJXCvjxMs5gQVa0=",
+  "json": {
+    "previous": "05575da72561896fd3a7cb48dcd25ff2fc857097",
+    "timestamp": "2026-12-27T17:54:08",
+    "validator": "jackvote",
+    "transaction_merkle_root": "dffc6725145ad59cc64b7d3786727416a3bb0037",
+    "extensions": [
+      [
+        3,
+        {
+          "block_num": 89611687,
+          "block_id": "05575da72561896fd3a7cb48dcd25ff2fc857097",
+          "round": 602790847,
+          "signatures": [
+            [
+              "id",
+              "1f2194eef273695ee026065afc4385214c36315539d016e124f03ea779e9d1e0631603ea768dcfb2846f8c52cc3601bc01b5179691a7a87a21de579529ad1560aa"
+            ],
+            [
+              "uuid",
+              "2001403367babf11d6556b8c42d4b0308bf6e38ad6205d680961980200811782ac60eafa9b03ec915bcbec99e46eeceeb905616e0d6e79462cdb3423a3f6cedb94"
+            ],
+            [
+              "micu",
+              "1f79b10c3447ca47d73f6dedfda309aedae8b1450eff7de451e057c9c910b4132f1ee679d0efd1ca8933dce00a87872710e38db1a5584e95e595a6cdca0ab8b8bc"
+            ],
+            [
+              "babin",
+              "2035e7297e625333e077deb91463b566231312577d1944356d18012c24902c05470ff7de1a9e8f39d04388819787ae73c3fa17aa59f82c80ecd27f23d8913153a3"
+            ],
+            [
+              "m0ssa99",
+              "2038c66b1f7b6ee8789d612924a6bea2354c97d7eaae64e7fb764dd6b71484a1cd4113f1b53f4f0a01f38dd7c1c700bdc040e43b57f6309edc3476aade3062c185"
+            ],
+            [
+              "maximus",
+              "1f18d0f34d126885eebcf91da2ab223da72cbf2e625aa27e97a8243282e60de9925407d3d0b0b2b2c5a241dab4e933a2f244bd3c14a0b3bb78ac6e020385107fad"
+            ],
+            [
+              "miculet",
+              "20052498459853f9a83a6008e3923813c7353601d1c4b2ebe5b5b831dcb333fee874e916d1c685f326151bcd2dc26541097e4c0b2a9fcf1cbfdf2f22d800320eb7"
+            ],
+            [
+              "rusiniu",
+              "204fc2adfda7c4d103086affe89486729303c84d3ce5588ac8237f84d9f1278d656ccfe6c6f6728a6e629234a531f78c9eb23bbee2ed723d4cca7e4eb05f748302"
+            ],
+            [
+              "mad-max",
+              "207acf0297f62f16e13ea8c3396b76848174a3fe15d8fb1e82164db91d70eb0112701b213bb849b08f526d99dd92acd8ec9f207d8ab25630c9291075de8512654c"
+            ],
+            [
+              "lindsay",
+              "204ee9ba5da2e70b517e385dd90e29b5b039e2caa88389e92c287e590e65b6009f6045636d9f9ed77c35692c9a5645bf3a9e19b420d7dd42645c9f2d628f429486"
+            ],
+            [
+              "hub.viz.world",
+              "207be44de4ce38ecc0038feecc03a526b4ce46bacc388dc33996988982a64c162a210e26f674ea129ded6da5ed23b239bca48482c326d5ffd4571a6c96abd08419"
+            ],
+            [
+              "emergency",
+              "1f13eafe2e3535641de2056724c3c3ab380535e7f9a218206844e06d091ecf2e9165285299f99dfd8fd1aeb841fa85299ec84a2418321f6273a0a62c1d88e531ee"
+            ],
+            [
+              "jackvote",
+              "1f3c882300838dea385e0b5350f4a0a3a9c4323db892b6d544c41c58c93480eb8e016e49b95bde836c3ff991e31746d5dc90606c68aa2bf8f56e35cda54a87f054"
+            ],
+            [
+              "viz-social-bot",
+              "205e2e2cf32df3c879056bdba2abfb186b7abe5a24cf293a509b48414af500f83d6fff9f056cc129058f99c24afa671c69bbd24c42d405372216e1298752382aa4"
+            ],
+            [
+              "denis-skripnik",
+              "202c7309cc2f7a7367449fb5ed29aef2afd768b07dbf96ae7c1388284b374d8aef6e69a3930f7f319c00ec47886ee2c306649b538c436df103817320ba9249aacc"
+            ],
+            [
+              "retroscope",
+              "1f076aede7295dbac9d8352c3608ad73df957f2360c0cb45b88fbacbcc81379c2823963a7ec70945d68537896a1f92b396ea30d76bcda0ead2a8dcd0198d30b6ff"
+            ]
+          ]
+        }
+      ]
+    ],
+    "validator_signature": "205438f1be7695b326c3cc856e77ab0ab34270135b019b348efbfa522eda8dec1635b066a6449488a3c9c952745df09d003b0af4969dbb5dc1c63706b7d9663e3a",
+    "transactions": [
+      {
+        "ref_block_num": 23962,
+        "ref_block_prefix": 3970991993,
+        "expiration": "2026-12-27T17:54:33",
+        "operations": [
+          [
+            "award",
+            {
+              "initiator": "abloud",
+              "receiver": "abloud",
+              "energy": 1285,
+              "custom_sequence": 0,
+              "memo": "atr award",
+              "beneficiaries": []
+            }
+          ]
+        ],
+        "extensions": [],
+        "signatures": [
+          "207c7f0829cc79853422f18c8fab441886b61ecd11b8bfbe3fb1ea9d016162d1462478d1b25ccfd645430e06ba70fa8719b18337f4e21095c2be3c4cb3981055ad"
+        ]
+      }
+    ]
+  },
+  "signing_key": null
+}

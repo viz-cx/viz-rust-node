@@ -1,0 +1,86 @@
+{
+  "num": 89880203,
+  "block_id": "055b768b44933e038afed9d81582d0b86fb133f4",
+  "raw": "BVt2iuxxb8+5mSfL6JhHa9ncg0FBajVrB21pY3VsZXQAAAAAAAAAAAAAAAAAAAAAAAAAAAEDinZbBQVbdorscW/PuZkny+iYR2vZ3INBQPXxIw8CaWQfNqh1n6HUXcfRlTKVhsJ6D1L10jZ664VsBe3L5jYi+Y4+iFaZJROrvSH9wd1d+TdBLJBeyfKUwj4+WhhHG9AlxwR1dWlkIFgKhWDLuF4GLHXLqmQgCiFBpyTqfXEG+wUCyxMQZHk1IQh5d/DCpST0WQCkpAawwAZfp45UEqag1IJKX/arnmMEbWljdR8ibLGGD4kt/EV1TAa0Xl3MUzTjjTpo0/OblNtzTPkKdyptMWd6OOjS8LXcU6aLHDOF92AxKmdz4dYtelnb97NWBWJhYmluH33DoEgs+dwSFyB5zKOCRdfhhNlgRO0WyjcpCwsE8FEZcNYXxzXXIrDuzqsTSmCU7MDPQMyZwDaFJQykjY6ZqecHbTBzc2E5OR9OUaMm1uV36MtbHsxxHxLbOfAu+KqNbsPKIpXMO56QRnfhKxBZ2HovkUaP3T5Q8VT8fAclsptZlWroMqo0XJrNB21pY3VsZXQfTymdU1rUwGgifbd0q+IrKjmO/QZyFyTIsfcW8xDHwosnzAX55i57kBv29nMxVD4nsDwAik8IgxiGlbpEzRDfSAdydXNpbml1HxXVvhiaC8xEOT1B/4qoeo/NosiwjKsK5+QKK/2EjwKSdqkku8pjCwi32VdSM23BMXj7e/ia2SQUXmJLFQiso/wHbWFkLW1heCAAw7K+UTmkUl+I+AJnhmyHBBOjkhYBlldB9jlywxLjgDlaUSxiuawu8p/xUjZBQHVO+j0Cxs9dqHvgBKWfYIZuB2xpbmRzYXkfb0GB7Dj2FCu9GvUinnBIr5KvLezw2H6UVYosAt0IS6cSxitSf2cVBZizvqFx+n/222FHuL2dww+vLS/MA5Gf9Q1odWIudml6LndvcmxkIDq4trkhLNxX7vlSxgvncD0V/tTwiIWUKj0mwabtulhsFO/thkA/dxALdbcbSF8AmwqMRlEfxnUYmeMU07f77RwJZW1lcmdlbmN5IFXHIbkRfrqp44X7/wfD8ha0WcprPx0rkdQ7UyNMG51aPXaIOpvC3GS0QFWHpn+d5wPzlDhXbSiD4bXJ8TxxQkoIamFja3ZvdGUfAI0dXZjf2jzDzPgXkv+WQDLyjr6KEsiZAz1dHhfOaXYLF/vbqSO31e7+X5DDqriqzCoiR61a9Lbhcta+DnyiIQttb25zdGVyaGlnaCAWXUeA3L2wWF+lHd/ydFQutvnNeWFLKBsr6UBIkpvpX3u2tyhcPP5VinmXuIx0moTxiabV6TnSnFF0fzKvH0xGDnZpei1zb2NpYWwtYm90IDyhXT5ON6a0jPRzyG6TE48jtA4+t8GIIPvM1aOT6HI6IIpr0SJceZs11uZv4kibz2IgHFGgsq3T5nE0N5gehhcOZGVuaXMtc2tyaXBuaWsfFYyXUEAFKbZ5UFzJNF2RmIwcJrvYdsPOoyYXPVW0aJdRQwJbXOPvdLDbsehZushBbH5tcVTXchhwKCJgEzPaOB8N8CCbF4tYwakUP0e1PJ/uU8VAcl7gWojrQwZwBdCz+ireM2VSDtTOoOQePqGEVyALwgOypALeOHQ4gK8eXsBGAA==",
+  "json": {
+    "previous": "055b768aec716fcfb99927cbe898476bd9dc8341",
+    "timestamp": "2026-12-30T20:32:01",
+    "validator": "miculet",
+    "transaction_merkle_root": "0000000000000000000000000000000000000000",
+    "extensions": [
+      [
+        3,
+        {
+          "block_num": 89880202,
+          "block_id": "055b768aec716fcfb99927cbe898476bd9dc8341",
+          "round": 603059520,
+          "signatures": [
+            [
+              "id",
+              "1f36a8759fa1d45dc7d195329586c27a0f52f5d2367aeb856c05edcbe63622f98e3e8856992513abbd21fdc1dd5df937412c905ec9f294c23e3e5a18471bd025c7"
+            ],
+            [
+              "uuid",
+              "20580a8560cbb85e062c75cbaa64200a2141a724ea7d7106fb0502cb131064793521087977f0c2a524f45900a4a406b0c0065fa78e5412a6a0d4824a5ff6ab9e63"
+            ],
+            [
+              "micu",
+              "1f226cb1860f892dfc45754c06b45e5dcc5334e38d3a68d3f39b94db734cf90a772a6d31677a38e8d2f0b5dc53a68b1c3385f760312a6773e1d62d7a59dbf7b356"
+            ],
+            [
+              "babin",
+              "1f7dc3a0482cf9dc12172079cca38245d7e184d96044ed16ca37290b0b04f0511970d617c735d722b0eeceab134a6094ecc0cf40cc99c03685250ca48d8e99a9e7"
+            ],
+            [
+              "m0ssa99",
+              "1f4e51a326d6e577e8cb5b1ecc711f12db39f02ef8aa8d6ec3ca2295cc3b9e904677e12b1059d87a2f91468fdd3e50f154fc7c0725b29b59956ae832aa345c9acd"
+            ],
+            [
+              "miculet",
+              "1f4f299d535ad4c068227db774abe22b2a398efd06721724c8b1f716f310c7c28b27cc05f9e62e7b901bf6f67331543e27b03c008a4f0883188695ba44cd10df48"
+            ],
+            [
+              "rusiniu",
+              "1f15d5be189a0bcc44393d41ff8aa87a8fcda2c8b08cab0ae7e40a2bfd848f029276a924bbca630b08b7d95752336dc13178fb7bf89ad924145e624b1508aca3fc"
+            ],
+            [
+              "mad-max",
+              "2000c3b2be5139a4525f88f80267866c870413a3921601965741f63972c312e380395a512c62b9ac2ef29ff152364140754efa3d02c6cf5da87be004a59f60866e"
+            ],
+            [
+              "lindsay",
+              "1f6f4181ec38f6142bbd1af5229e7048af92af2decf0d87e94558a2c02dd084ba712c62b527f67150598b3bea171fa7ff6db6147b8bd9dc30faf2d2fcc03919ff5"
+            ],
+            [
+              "hub.viz.world",
+              "203ab8b6b9212cdc57eef952c60be7703d15fed4f08885942a3d26c1a6edba586c14efed86403f77100b75b71b485f009b0a8c46511fc6751899e314d3b7fbed1c"
+            ],
+            [
+              "emergency",
+              "2055c721b9117ebaa9e385fbff07c3f216b459ca6b3f1d2b91d43b53234c1b9d5a3d76883a9bc2dc64b4405587a67f9de703f39438576d2883e1b5c9f13c71424a"
+            ],
+            [
+              "jackvote",
+              "1f008d1d5d98dfda3cc3ccf81792ff964032f28ebe8a12c899033d5d1e17ce69760b17fbdba923b7d5eefe5f90c3aab8aacc2a2247ad5af4b6e172d6be0e7ca221"
+            ],
+            [
+              "monsterhigh",
+              "20165d4780dcbdb0585fa51ddff274542eb6f9cd79614b281b2be94048929be95f7bb6b7285c3cfe558a7997b88c749a84f189a6d5e939d29c51747f32af1f4c46"
+            ],
+            [
+              "viz-social-bot",
+              "203ca15d3e4e37a6b48cf473c86e93138f23b40e3eb7c18820fbccd5a393e8723a208a6bd1225c799b35d6e66fe2489bcf62201c51a0b2add3e6713437981e8617"
+            ],
+            [
+              "denis-skripnik",
+              "1f158c9750400529b679505cc9345d91988c1c26bbd876c3cea326173d55b468975143025b5ce3ef74b0dbb1e859bac8416c7e6d7154d77218702822601333da38"
+            ]
+          ]
+        }
+      ]
+    ],
+    "validator_signature": "1f0df0209b178b58c1a9143f47b53c9fee53c540725ee05a88eb43067005d0b3fa2ade3365520ed4cea0e41e3ea18457200bc203b2a402de38743880af1e5ec046",
+    "transactions": []
+  },
+  "signing_key": null
+}
