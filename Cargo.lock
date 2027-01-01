@@ -510,6 +510,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "viz-store"
+version = "0.1.0"
+dependencies = [
+ "flate2",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "viz-chain",
+ "viz-protocol",
+]
+
+[[package]]
 name = "wasip2"
 version = "1.0.4+wasi-0.2.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
