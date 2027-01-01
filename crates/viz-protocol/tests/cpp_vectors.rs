@@ -3,9 +3,11 @@
 
 use serde_json::Value;
 use std::path::PathBuf;
-use viz_protocol::Authority;
 use viz_protocol::operations::Operation;
 use viz_protocol::raw::{from_bytes, to_bytes};
+use viz_protocol::{
+    Authority, CHAIN_ID, HeaderExtension, SignedBlock, SignedBlockHeader, SignedTransaction, Transaction,
+};
 
 fn fixtures() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/samples.vectors.jsonl")
@@ -100,5 +102,90 @@ fn operations_and_authorities_match_cpp() {
 
     let expected: std::collections::BTreeSet<u8> = (0..=106u8).collect();
     assert_eq!(op_ids, expected, "not every operation id 0..=106 appeared");
+    assert!(fails.is_empty(), "{} failures:\n{}", fails.len(), fails.join("\n"));
+}
+
+/// Binary round-trip plus, when C++ emitted JSON, exact JSON in both directions. Returns the
+/// value decoded from the hex so the caller can check derived fields (ids, digests, roots).
+fn roundtrip<T>(v: &Value, fails: &mut Vec<String>) -> Option<T>
+where
+    T: serde::de::DeserializeOwned + serde::Serialize,
+{
+    let kind = v["kind"].as_str().unwrap();
+    let name = v["name"].as_str().unwrap();
+    let hex = v["hex"].as_str().unwrap();
+    let value: T = match from_bytes(&hex::decode(hex).unwrap()) {
+        Ok(value) => value,
+        Err(e) => {
+            fails.push(format!("{kind}/{name}: decode {e}"));
+            return None;
+        }
+    };
+    if hex::encode(to_bytes(&value)) != hex {
+        fails.push(format!("{kind}/{name}: re-encode mismatch"));
+    }
+    if let Some(json) = v.get("json") {
+        match serde_json::from_value::<T>(json.clone()) {
+            Ok(from_json) if hex::encode(to_bytes(&from_json)) == hex => {}
+            Ok(_) => fails.push(format!("{kind}/{name}: json->bytes mismatch")),
+            Err(e) => fails.push(format!("{kind}/{name}: json decode {e}")),
+        }
+        if &serde_json::to_value(&value).unwrap() != json {
+            fails.push(format!("{kind}/{name}: JSON value mismatch"));
+        }
+        if serde_json::to_string(&value).unwrap() != serde_json::to_string(json).unwrap() {
+            fails.push(format!("{kind}/{name}: printed JSON not byte-exact"));
+        }
+    }
+    Some(value)
+}
+
+fn check_field(fails: &mut Vec<String>, v: &Value, name: &str, field: &str, got: String) {
+    if let Some(want) = v.get(field) {
+        let want = want.as_str().unwrap();
+        if got != want {
+            fails.push(format!("{name}: {field} {got} != {want}"));
+        }
+    }
+}
+
+#[test]
+fn transactions_blocks_extensions_match_cpp() {
+    let mut fails: Vec<String> = Vec::new();
+    for v in read_lines() {
+        let kind = v["kind"].as_str().unwrap();
+        let name = v["name"].as_str().unwrap().to_string();
+        match kind {
+            "transaction" => {
+                if let Some(t) = roundtrip::<Transaction>(&v, &mut fails) {
+                    check_field(&mut fails, &v, &name, "id", t.id().to_string());
+                    check_field(&mut fails, &v, &name, "digest", t.digest().to_string());
+                    check_field(&mut fails, &v, &name, "sig_digest", t.sig_digest(&CHAIN_ID).to_string());
+                }
+            }
+            "signed_transaction" => {
+                if let Some(t) = roundtrip::<SignedTransaction>(&v, &mut fails) {
+                    check_field(&mut fails, &v, &name, "id", t.id().to_string());
+                    check_field(&mut fails, &v, &name, "merkle_digest", t.merkle_digest().to_string());
+                }
+            }
+            "signed_block_header" => {
+                if let Some(h) = roundtrip::<SignedBlockHeader>(&v, &mut fails) {
+                    check_field(&mut fails, &v, &name, "id", h.id().to_string());
+                    check_field(&mut fails, &v, &name, "digest", h.digest().to_string());
+                }
+            }
+            "signed_block" => {
+                if let Some(b) = roundtrip::<SignedBlock>(&v, &mut fails) {
+                    check_field(&mut fails, &v, &name, "id", b.header().id().to_string());
+                    check_field(&mut fails, &v, &name, "merkle_root", b.merkle_root().to_string());
+                }
+            }
+            "header_extension" => {
+                roundtrip::<HeaderExtension>(&v, &mut fails);
+            }
+            _ => {}
+        }
+    }
     assert!(fails.is_empty(), "{} failures:\n{}", fails.len(), fails.join("\n"));
 }

@@ -393,10 +393,12 @@ pub type Checksum = Ripemd160;
 pub type Digest = Sha256;
 pub type ChainId = Sha256;
 
-/// Mainnet: sha256("VIZ").
+/// Mainnet. C++ `CHAIN_ID` is `fc::sha256::hash(CHAIN_NAME)` where `CHAIN_NAME` ("VIZ") goes
+/// through fc's templated hash, which fc::raw::pack's the string — so it is hashed WITH its varint
+/// length prefix, i.e. sha256(0x03 "VIZ"), not sha256("VIZ").
 pub const CHAIN_ID: ChainId = Sha256([
-    0x4f, 0x28, 0x3a, 0x80, 0x5d, 0x75, 0xb9, 0xa6, 0x02, 0x0e, 0x6f, 0x49, 0x63, 0x87, 0x64, 0xe3, 0x67,
-    0xa9, 0xf4, 0x65, 0x11, 0x2c, 0x8f, 0xf0, 0xb3, 0xd7, 0x10, 0x5a, 0xc8, 0x0e, 0x39, 0xa7,
+    0x20, 0x40, 0xef, 0xfd, 0xa1, 0x78, 0xd4, 0xff, 0xff, 0xf5, 0xea, 0xb7, 0xa9, 0x15, 0xd4, 0x01, 0x98,
+    0x79, 0xf5, 0x20, 0x5c, 0xc5, 0x39, 0x2e, 0x4b, 0xcc, 0xed, 0x2b, 0x6e, 0xdd, 0xa0, 0xcd,
 ]);
 
 /// For `#[serde(with)]` on 64-bit integers: JSON writes those above `0xffffffff` as strings and
@@ -578,8 +580,10 @@ mod tests {
 
     #[test]
     fn chain_id() {
-        assert_eq!(CHAIN_ID, Sha256::hash(b"VIZ"));
-        assert_eq!(CHAIN_ID.to_string(), "4f283a805d75b9a6020e6f49638764e367a9f465112c8ff0b3d7105ac80e39a7");
+        // C++ hashes the packed string (varint length 0x03, then "VIZ"), not the raw bytes.
+        assert_eq!(CHAIN_ID, Sha256::hash(&crate::raw::to_bytes(&"VIZ")));
+        assert_eq!(CHAIN_ID, Sha256::hash(b"\x03VIZ"));
+        assert_eq!(CHAIN_ID.to_string(), "2040effda178d4fffff5eab7a915d4019879f5205cc5392e4bcced2b6edda0cd");
     }
 
     #[test]
